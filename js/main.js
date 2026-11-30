@@ -160,6 +160,7 @@
         <div class="field"><label for="co-addr">Delivery address &amp; postal code</label><textarea id="co-addr" rows="2" required autocomplete="street-address"></textarea></div>
         <button class="btn btn-wa btn-block" type="submit">Place order via WhatsApp</button>
         <p class="note">We'll confirm stock and delivery date, then send a PayNow or card payment link.</p>
+        <ul class="pay-logos small" aria-label="Payment methods"><li><img src="images/payments/mastercard.svg" alt="Mastercard"></li><li><img src="images/payments/visa.svg" alt="Visa"></li><li><img src="images/payments/paypal.svg" alt="PayPal"></li><li><img src="images/payments/paynow.svg" alt="PayNow"></li></ul>
       </form>`;
     initPhotos(items);
 
