@@ -376,7 +376,7 @@ body.cart-open .wa-float { display: none; }
 .drawing-tile:hover .drawing-cta { background: var(--accent); }
 
 /* Empty filler tiles only balance the desktop grid; hide them on phones */
-@media (max-width: 560px) { .mosaic > div:empty { display: none; } }
+@media (max-width: 560px) { .mosaic > div:empty:not(.photo) { display: none; } }
 
 /* ---------- Mirrored overlap block (Our Approach) ---------- */
 .wwd.reverse .wwd-photos { order: 2; }
@@ -486,3 +486,9 @@ body.at-footer .wa-float { opacity: 0; pointer-events: none; transform: translat
   .value-grid li, .value-grid li + li { padding: 24px 0 18px; border-left: 0; }
   .value-grid li + li { border-top: 1px solid var(--line); }
 }
+
+/* Workshop grid: show the whole 3:2 photos (no cropping) */
+.mosaic.full-photos { grid-auto-rows: auto; }
+.mosaic.full-photos > .photo { aspect-ratio: 3 / 2; min-height: 0; height: auto; }
+.mosaic.full-photos > div:not(.photo) { min-height: 0; }
+@media (max-width: 860px) { .mosaic.full-photos .tile.inset { margin: 16px; } }
