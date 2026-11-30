@@ -1,0 +1,119 @@
+{
+  "_note": "Carpentry-only curation for the Projects page. 'keep' = 1-based photo numbers from the Flipwire gallery that show carpentry. Projects not listed here are left out. 'title' optionally overrides the Flipwire title.",
+  "centennial-tower-lounge-bar": {
+    "keep": [1, 2, 3, 9, 10, 11, 12, 13, 14],
+    "items": ["Bar counter", "Back bar shelving", "Fluted panelling", "Office joinery"],
+    "summary": "A curved bar counter with a fluted teal front and a solid-surface top, backed by brass-framed display shelving for the back bar. The adjoining office has built-in desks and wall shelving."
+  },
+  "ue-residence-penthouse": {
+    "keep": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 32, 33, 34, 35],
+    "items": ["Kitchen cabinets", "Island", "Tall appliance bank", "Wardrobes", "Vanity"],
+    "summary": "Handleless kitchen cabinetry in pale oak laminate, with the oven and tall units gathered into one flush bank and a long island with a concrete-finish top. Full-height wardrobes in the same oak run one wall per bedroom, with a wall-hung vanity in the bathroom."
+  },
+  "toa-payoh-5-room": {
+    "keep": [7, 8, 9],
+    "items": ["Kitchen cabinets", "Plinth lighting"],
+    "summary": "One long white handleless kitchen run with the hood, hob, oven and dishwasher built in flush, LED strips under the wall cabinets and a lit plinth that washes the floor at night."
+  },
+  "jalan-tentaram-4-room": {
+    "keep": [1, 3, 4, 5, 6],
+    "items": ["Kitchen cabinets", "Shaker wardrobes", "TV feature wall"],
+    "summary": "Teak veneer kitchen fronts under a stainless steel counter, full-height shaker-panel wardrobes sprayed sage green, and a timber feature wall that carries the television."
+  },
+  "yishun-jumbo": {
+    "keep": [2, 4, 5, 6, 7],
+    "items": ["Freestanding shelving", "Oak island", "Wardrobes", "Bed platform"],
+    "summary": "Solid timber shelving that divides the plan instead of walls, open on both sides. A pale oak kitchen island with a white solid-surface top, one full-height wardrobe run and a timber bed platform."
+  },
+  "mcnair-4-room": {
+    "keep": [1, 2, 3, 6, 7, 8, 9, 10, 11, 13],
+    "items": ["Floating shelves", "Window bench", "Lit niches", "Kitchen cabinets", "Wardrobes", "Vanity"],
+    "summary": "Carpentry that carries its own light: a floating timber shelf and window bench with concealed LED strips, lit vertical niches, a white and pale oak kitchen with a glowing splashback, and wardrobes that light up inside when opened."
+  },
+  "kitchener-office": {
+    "title": "Kitchener — Studio Office",
+    "keep": [1, 4, 5, 6, 7, 8, 9],
+    "items": ["OSB wall lining", "Shelving", "Pantry cabinets", "Desks"],
+    "summary": "An office built almost entirely in OSB board, sanded and sealed: mitred wall linings, let-in shelving and a pantry carcass under a black stone top, with long timber desks for the whole team."
+  },
+  "pasir-ris-5-room": {
+    "keep": [1, 2, 4, 6, 12, 13],
+    "items": ["Timber slat screens", "TV console", "Window bench", "Tall cabinets", "Wardrobes", "Vanity"],
+    "summary": "Vertical timber slat screens that divide the living area without closing it, a low TV console and lit window bench, two-tone timber kitchen cabinetry, full-height wardrobes and a timber vanity."
+  },
+  "queensway-anchorage": {
+    "keep": [6, 7, 8, 9, 10],
+    "items": ["Kitchen cabinets", "Sliding wardrobes", "Study desk", "Tall cabinet"],
+    "summary": "A white gloss kitchen over a black counter, pale oak sliding wardrobes with no protruding handles, a black gloss feature wardrobe, and desk runs spanning the full width beneath the bedroom windows."
+  },
+  "bukit-panjang-2-room": {
+    "keep": [1, 2, 3, 4],
+    "items": ["Kitchen cabinets", "Peninsula", "Wardrobe", "Study desk", "Mirror cabinet"],
+    "summary": "White handleless kitchen cabinetry with a black granite peninsula, a pale oak sliding wardrobe and study desk built up to the window, and a vanity with a lit mirror cabinet."
+  },
+  "bukit-panjang-4-room": {
+    "keep": [3, 4],
+    "items": ["Kitchen cabinets", "Entrance cabinet"],
+    "summary": "Black base cabinets under a granite counter with timber-grain upper cabinets, and a full-height black entrance cabinet for shoes and bags."
+  },
+  "route-65-bar-kitchen": {
+    "keep": [5, 6, 7, 15],
+    "items": ["Bar counter", "Booth seating", "Back bar"],
+    "summary": "A long bar counter with a lit back bar and banked, button-tufted booth seating built in along the dining room walls."
+  },
+  "woodlands-5-room": {
+    "keep": [1, 3, 4],
+    "items": ["Storage blocks", "TV console", "Kitchen cabinets"],
+    "summary": "Storage built as full-height blocks in grey oak laminate, one standing between the kitchen and dining area so neither room needs wall cabinets, plus a low TV console and a long run of kitchen drawers."
+  },
+  "zebrano-galley-kitchen": {
+    "keep": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "items": ["Kitchen cabinets", "Lit splashback", "Vanity"],
+    "summary": "Figured zebrano veneer above and below a white solid-surface counter, with the splashback lit from behind the upper run and a matching zebrano vanity."
+  },
+  "oak-spine-flat": {
+    "keep": [1, 2, 3, 4, 5, 6, 7],
+    "items": ["Oak storage wall", "Kitchen run", "Concealed door", "Vanity"],
+    "summary": "A single oak volume that carries storage, the kitchen run and a concealed door, with a slot of light cut into its face."
+  },
+  "oak-bedrooms": {
+    "keep": [1, 2, 3, 6],
+    "items": ["Tall cabinets", "Counters", "Wardrobe", "Study desk"],
+    "summary": "Full-height oak cabinetry with integrated counters and recessed lighting, and a wardrobe with a built-in desk run wall to wall."
+  },
+  "white-fitted-kitchen": {
+    "keep": [1, 2, 4, 5, 6, 8],
+    "items": ["Kitchen cabinets", "Island", "Tall appliance bank"],
+    "summary": "Handleless white cabinetry taken up to the ceiling, a single long island, and no upper units on the window wall."
+  },
+  "stainless-steel-kitchen": {
+    "keep": [3, 4, 5],
+    "items": ["Kitchen cabinets", "Island"],
+    "summary": "Pale cabinetry under a commercial-grade stainless steel counter, splashback and hood."
+  },
+  "timber-feature-wall": {
+    "keep": [1, 2, 3, 4],
+    "items": ["TV feature wall", "TV console", "Study desk", "Kitchen counter"],
+    "summary": "A horizontal timber wall running the length of the living room, with the television and storage worked into its face, and a matching timber desk and console."
+  },
+  "concrete-counter-galley": {
+    "keep": [1, 2, 3, 4, 5],
+    "items": ["Kitchen cabinets", "Peninsula", "Tall cabinets"],
+    "summary": "A narrow galley of pale handleless carpentry with a peninsula counter, tall appliance cabinets and a slot of light along the ceiling line."
+  },
+  "white-island-kitchen": {
+    "keep": [1, 2, 3, 4, 5],
+    "items": ["Island", "Tall storage", "Kitchen cabinets"],
+    "summary": "A single white island with no upper cabinets facing it, and full-height storage pushed to the back wall so the room reads as one space."
+  },
+  "walnut-and-white-island": {
+    "keep": [1, 2, 3],
+    "items": ["Island", "Appliance wall", "Kitchen cabinets"],
+    "summary": "Walnut island fronts under a white solid-surface top, with the appliance wall built as one flush white run beside the entrance."
+  },
+  "dark-kitchen-white-counter": {
+    "keep": [1, 2, 3],
+    "items": ["Kitchen cabinets", "Tall cabinet"],
+    "summary": "Dark timber and near-black kitchen cabinetry under a white counter, with the cooking wall kept deliberately plain."
+  }
+}

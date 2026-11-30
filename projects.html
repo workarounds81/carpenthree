@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Carpenthree Bespoke Carpentry Singapore</title>
+  <meta name="description" content="Carpentry projects by Carpenthree: kitchens, wardrobes, feature walls, vanities, bar counters and built-in storage for HDB, condo and commercial spaces in Singapore.">
+  <link rel="canonical" href="https://carpenthree.com/projects.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="theme-color" content="#3b3633">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <!-- Fonts load without blocking first paint; system fonts show until they arrive -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600&family=Lato:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600&family=Lato:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600&family=Lato:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/products.js"></script>
+  <script defer src="js/placeholders.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/projects-data.js"></script>
+  <script defer src="js/projects-page.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">C3</span>
+      <span class="logo-text">Carpenthree<small>Carpentry · Furniture</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="index.html#approach">Approach</a></li>
+      <li><a href="index.html#workshop">Workshop</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a class="login-btn" href="#" role="button" aria-disabled="true" title="Coming soon" onclick="return false">Login</a>
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count"></span>
+      </button>
+      <button class="icon-btn menu-toggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero short">
+  <div class="photo dark" data-src="images/projects/zebrano-galley-kitchen/02.webp" style="background-position:center 55%"></div>
+  <div class="hero-inner">
+    <h1>Our Projects</h1>
+    <p>Carpentry built by our team across Singapore</p>
+  </div>
+</section>
+
+<section class="section projects-page">
+  <div class="container">
+    <div class="projects-head">
+      <div>
+        <p class="eyebrow">Carpentry portfolio</p>
+        <h2>Kitchens, wardrobes &amp; <span style="white-space:nowrap">built-ins</span></h2>
+        <span class="rule short"></span>
+        <p class="projects-lead">A selection of kitchens, wardrobes, feature walls, vanities, bar counters and built-in storage we have designed, fabricated and installed for homes and businesses. Tap any project to see the full set of photos.</p>
+      </div>
+      <div class="filters" id="project-filters" role="tablist" aria-label="Filter projects"></div>
+    </div>
+    <div class="project-grid" id="project-grid"></div>
+  </div>
+</section>
+
+<section class="section bg-greige">
+  <div class="container center">
+    <p class="eyebrow">Have a space in mind?</p>
+    <h2>Let's Build Yours</h2>
+    <span class="rule short" style="margin-inline:auto"></span>
+    <p class="projects-lead" style="margin-inline:auto">Send us your floor plan or a few photos and we'll come back with ideas and a fixed, itemised quotation.</p>
+    <a class="btn btn-solid" href="index.html#contact">Get a quote</a>
+  </div>
+</section>
+
+<!-- Project detail (opens over the page; URL becomes projects.html#<project>) -->
+<div class="project-view" id="project-view" role="dialog" aria-modal="true" aria-labelledby="pv-title" hidden>
+  <div class="pv-bar">
+    <button class="pv-back" data-pv-close>&larr; All projects</button>
+    <button class="pv-close" data-pv-close aria-label="Close project">&times;</button>
+  </div>
+  <div class="pv-scroll">
+    <div class="container">
+      <header class="pv-head">
+        <p class="eyebrow" id="pv-eyebrow"></p>
+        <h2 id="pv-title"></h2>
+        <span class="rule short"></span>
+        <p class="pv-summary" id="pv-summary"></p>
+        <ul class="pv-items" id="pv-items"></ul>
+      </header>
+      <div class="pv-gallery" id="pv-gallery"></div>
+      <nav class="pv-nav" id="pv-nav"></nav>
+    </div>
+  </div>
+</div>
+
+<!-- Full-screen photo viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" data-lb-close aria-label="Close photo">&times;</button>
+  <button class="lb-prev" data-lb-prev aria-label="Previous photo">&#8249;</button>
+  <img id="lb-img" alt="">
+  <button class="lb-next" data-lb-next aria-label="Next photo">&#8250;</button>
+  <p class="lb-count" id="lb-count"></p>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="logo-mark">C3</span><span class="logo-text">Carpenthree<small>Carpentry · Furniture</small></span></a>
+    <ul class="footer-links">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="index.html#approach">Approach</a></li>
+      <li><a href="index.html#workshop">Workshop</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <p class="footer-contact">
+      6 Gambas Way, #05-10/11/12, Singapore 756939<br>
+      <a href="mailto:info@carpenthree.com">info@carpenthree.com</a> · <a href="https://wa.me/6583127675" target="_blank" rel="noopener">+65 8312 7675</a>
+    </p>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>Carpenthree is a brand of <a href="https://flipwiredesign.com" target="_blank" rel="noopener">Flipwire Design Pte Ltd</a> <span aria-hidden="true">·</span> <span style="white-space:nowrap">UEN 201613746K</span></p>
+      <p>© <span data-site="year"></span> Flipwire Design Pte Ltd. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
