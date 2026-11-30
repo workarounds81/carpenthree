@@ -283,10 +283,17 @@
   /* ---------- Cookie consent (choice saved in this browser) ---------- */
   (function cookieConsent() {
     const KEY = "c3-cookie-consent";
+    // Stored twice: in localStorage, and as a real cookie on the parent domain so the
+    // choice is shared by carpenthree.com, www.carpenthree.com, http:// and https://.
+    const host = location.hostname.replace(/^www\./, "");
+    const domainAttr = /\./.test(host) && !/^\d+(\.\d+){3}$/.test(host) ? "; domain=." + host : "";
+    const readCookie = () => { const m = document.cookie.match(new RegExp("(?:^|; )" + KEY + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : null; };
     let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem(KEY) || readCookie() || "null"); } catch (e) {}
     const save = (prefs) => {
-      try { localStorage.setItem(KEY, JSON.stringify({ ...prefs, necessary: true, at: new Date().toISOString() })); } catch (e) {}
+      const v = JSON.stringify({ ...prefs, necessary: true, at: new Date().toISOString() });
+      try { localStorage.setItem(KEY, v); } catch (e) {}
+      try { document.cookie = KEY + "=" + encodeURIComponent(v) + "; max-age=" + 60 * 60 * 24 * 365 + "; path=/; SameSite=Lax" + domainAttr; } catch (e) {}
       box.classList.remove("show"); document.body.classList.remove("cookie-open");
       setTimeout(() => (box.hidden = true), 500);
     };
