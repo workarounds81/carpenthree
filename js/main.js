@@ -139,7 +139,7 @@
     items.innerHTML = cart.map((i) => {
       const p = find(i.id);
       return `<div class="cart-item">
-        <div class="photo mid" data-src="images/products/${p.id}.jpg"></div>
+        <div class="photo mid" data-src="images/products/${p.id}.webp" data-src-mobile="images/products/${p.id}-mobile.webp"></div>
         <div><h4>${esc(p.name)}</h4><small>${money(p.price)} · ${esc(p.lead)}</small>
           <div class="qty"><button data-dec="${p.id}" aria-label="Decrease">−</button><span>${i.qty}</span><button data-inc="${p.id}" aria-label="Increase">+</button></div></div>
         <button class="remove" data-rm="${p.id}">Remove</button></div>`;
@@ -183,7 +183,7 @@
 
   /* ---------- Product grids ---------- */
   const card = (p) => `<article class="product">
-      <div class="photo mid" data-src="images/products/${p.id}.jpg" data-label="${esc(p.name)}" style="position:relative">
+      <div class="photo mid" data-src="images/products/${p.id}.webp" data-src-mobile="images/products/${p.id}-mobile.webp" data-label="${esc(p.name)}" style="position:relative">
         ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</div>
       <div class="product-body">
         <span class="product-cat">${esc(p.category)}</span>
