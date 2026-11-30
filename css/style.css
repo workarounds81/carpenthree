@@ -12,7 +12,7 @@
   --muted: #6f6862;
   --line: #b9b2a9;
   --accent: #8a6a4f;
-  --max: 1416px;
+  --max: 1440px;
   --head: "Josefin Sans", "Futura", "Century Gothic", system-ui, sans-serif;
   --body: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -654,3 +654,37 @@ body.cookie-open .wa-float { opacity: 0; pointer-events: none; }
 .pay-logos.small { margin-top: 12px; gap: 6px; }
 .pay-logos.small img { width: 44px; height: 28px; }
 .bg-paper .pay-logos img { background: #fff; }
+
+/* ---------- From the Shop carousel ---------- */
+.carousel-controls { display: flex; align-items: center; gap: 10px; }
+.car-btn { width: 44px; height: 44px; border: 1px solid var(--charcoal); background: transparent; color: var(--charcoal);
+  font-size: 1.1rem; line-height: 1; cursor: pointer; transition: background .4s ease, color .4s ease, opacity .3s; }
+.car-btn:hover:not(:disabled) { background: var(--charcoal); color: #fff; }
+.car-btn:disabled { opacity: .3; cursor: default; }
+.carousel { position: relative; }
+.carousel-track {
+  display: grid; grid-auto-flow: column; grid-template-columns: none;
+  --per: 5; --gap: 28px; gap: var(--gap);
+  grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track > * { scroll-snap-align: start; }
+.carousel-track .product-desc { min-height: 3.2em; }
+@media (max-width: 1380px) { .carousel-track { --per: 4; } }
+@media (max-width: 1040px) { .carousel-track { --per: 3; } }
+@media (max-width: 760px)  { .carousel-track { --per: 2; --gap: 16px; } }
+@media (max-width: 520px)  {
+  .carousel-track { --per: 1.25; --gap: 14px; scroll-padding-left: 0; }
+  .carousel-controls .car-btn { width: 38px; height: 38px; }
+  .carousel-controls .btn { display: none; }
+}
+/* progress bar */
+.car-dots { position: relative; height: 2px; background: var(--line); margin-top: 26px; overflow: hidden; }
+.car-dots::after { content: ""; position: absolute; top: 0; left: 0; height: 100%; width: var(--w, 25%); background: var(--charcoal);
+  transform: translateX(var(--x, 0%)); transition: transform .25s ease-out, width .25s ease-out; }
+.car-dots[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
+.car-all-mobile { display: none; }
+@media (max-width: 520px) { .car-all-mobile { display: flex; margin-top: 22px; } }

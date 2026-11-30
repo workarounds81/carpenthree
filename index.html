@@ -349,9 +349,17 @@
   <div class="container">
     <div class="shop-toolbar">
       <div><h2 style="margin:0">From the Shop</h2></div>
-      <a class="btn" href="shop.html">View all furniture</a>
+      <div class="carousel-controls">
+        <button class="car-btn" data-car-prev aria-label="Previous products" disabled>&#8592;</button>
+        <button class="car-btn" data-car-next aria-label="Next products">&#8594;</button>
+        <a class="btn" href="shop.html">View all furniture</a>
+      </div>
     </div>
-    <div class="products" id="featured-products"></div>
+    <div class="carousel" aria-roledescription="carousel" aria-label="Featured furniture">
+      <div class="products carousel-track" id="featured-products" tabindex="0"></div>
+    </div>
+    <div class="car-dots" aria-hidden="true"></div>
+    <a class="btn btn-block car-all-mobile" href="shop.html">View all furniture</a>
     <div class="pay-strip" aria-label="Payment methods we accept">
       <span class="pay-label">We accept</span>
       <ul class="pay-logos">

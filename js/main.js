@@ -195,7 +195,36 @@
       </div></article>`;
 
   const featured = $("#featured-products");
-  if (featured) { featured.innerHTML = P.filter((p) => p.tag).concat(P.filter((p) => !p.tag)).slice(0, 4).map(card).join(""); }
+  if (featured) {
+    featured.innerHTML = P.filter((p) => p.tag).concat(P.filter((p) => !p.tag)).map(card).join("");
+    /* Carousel: native scroll-snap (smooth touch swipe) + arrow buttons + progress bar */
+    const prev = $("[data-car-prev]"), next = $("[data-car-next]"), dots = $(".car-dots");
+    const step = () => {
+      const c = featured.children[0]; if (!c) return 0;
+      const gap = parseFloat(getComputedStyle(featured).columnGap) || 0;
+      const perView = Math.max(1, Math.floor((featured.clientWidth + gap + 2) / (c.offsetWidth + gap)));
+      return perView * (c.offsetWidth + gap);
+    };
+    const update = () => {
+      const max = featured.scrollWidth - featured.clientWidth;
+      prev.disabled = featured.scrollLeft <= 2;
+      next.disabled = featured.scrollLeft >= max - 2;
+      const pct = max > 0 ? featured.scrollLeft / max : 0;
+      const vis = featured.scrollWidth ? featured.clientWidth / featured.scrollWidth : 1;
+      dots.style.setProperty("--w", (vis * 100).toFixed(2) + "%");
+      dots.style.setProperty("--x", (pct * (1 - vis) * 100 / vis).toFixed(2) + "%");
+      dots.hidden = max <= 2;
+    };
+    prev.addEventListener("click", () => featured.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => featured.scrollBy({ left: step(), behavior: "smooth" }));
+    featured.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+    });
+    let raf; featured.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
 
   const grid = $("#product-grid");
   if (grid) {
