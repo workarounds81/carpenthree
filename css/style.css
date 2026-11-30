@@ -526,3 +526,14 @@ body.at-footer .wa-float { opacity: 0; pointer-events: none; transform: translat
   .icon-btn { width: 32px; height: 32px; }
   .nav-icons { gap: 6px; }
 }
+/* Centre the word inside the hover box: letter-spacing leaves a trailing gap after
+   the last letter, so add the same amount on the left. Slower, softer fade. */
+.nav-links a { padding: 9px 14px 9px calc(14px + .18em); transition: border-color .4s ease, opacity .4s ease; }
+.login-btn { padding: 0 16px 0 calc(16px + .18em); transition: background .4s ease, color .4s ease; }
+@media (max-width: 860px) { .nav-links a { padding: 12px 14px 12px calc(14px + .18em); } }
+@media (max-width: 400px) { .login-btn { padding: 0 10px 0 calc(10px + .12em); } }
+@media (max-width: 360px) { .login-btn { padding: 0 8px 0 calc(8px + .12em); } }
+/* Josefin Sans capitals sit high in the line box; nudge down 2px to centre vertically */
+.nav-links a { padding-top: 11px; padding-bottom: 7px; }
+.login-btn { padding-top: 4px; }
+@media (max-width: 860px) { .nav-links a { padding-top: 14px; padding-bottom: 10px; } }
