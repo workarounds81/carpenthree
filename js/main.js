@@ -250,6 +250,52 @@
     new IntersectionObserver(([e]) => document.body.classList.toggle("at-footer", e.isIntersecting)).observe(fb);
   }
 
+  /* ---------- Cookie consent (choice saved in this browser) ---------- */
+  (function cookieConsent() {
+    const KEY = "c3-cookie-consent";
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const save = (prefs) => {
+      try { localStorage.setItem(KEY, JSON.stringify({ ...prefs, necessary: true, at: new Date().toISOString() })); } catch (e) {}
+      box.classList.remove("show"); document.body.classList.remove("cookie-open");
+      setTimeout(() => (box.hidden = true), 500);
+    };
+    document.body.insertAdjacentHTML("beforeend", `
+      <div class="cookie-box" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+        <div class="cookie-main">
+          <p class="cookie-title">We value your privacy</p>
+          <p class="cookie-text">We use cookies to keep the site working, remember your cart and understand how visitors use our site, so we can improve it. Choose "Accept all" or set your own preferences. Read our <a href="legal.html#cookies">Privacy, Cookie &amp; Disclaimer</a> page.</p>
+        </div>
+        <div class="cookie-prefs" hidden>
+          <label class="cookie-opt"><input type="checkbox" checked disabled> <span><strong>Necessary</strong> Required for the site and your cart to work.</span></label>
+          <label class="cookie-opt"><input type="checkbox" data-c="analytics"> <span><strong>Analytics</strong> Helps us see which pages and projects visitors like.</span></label>
+          <label class="cookie-opt"><input type="checkbox" data-c="marketing"> <span><strong>Marketing</strong> Lets us show relevant offers on other sites.</span></label>
+        </div>
+        <div class="cookie-actions">
+          <button class="cookie-btn ghost" data-c-custom>Customise</button>
+          <button class="cookie-btn ghost" data-c-necessary>Necessary only</button>
+          <button class="cookie-btn ghost" data-c-save hidden>Save choices</button>
+          <button class="cookie-btn solid" data-c-all>Accept all</button>
+        </div>
+      </div>`);
+    const box = document.querySelector(".cookie-box");
+    box.querySelector("[data-c-all]").onclick = () => save({ analytics: true, marketing: true });
+    box.querySelector("[data-c-necessary]").onclick = () => save({ analytics: false, marketing: false });
+    box.querySelector("[data-c-custom]").onclick = (e) => {
+      box.querySelector(".cookie-prefs").hidden = false; e.target.hidden = true; box.querySelector("[data-c-save]").hidden = false;
+    };
+    box.querySelector("[data-c-save]").onclick = () => save({
+      analytics: box.querySelector('[data-c="analytics"]').checked,
+      marketing: box.querySelector('[data-c="marketing"]').checked,
+    });
+    // Footer link to reopen the box
+    document.querySelectorAll(".footer-bottom-inner").forEach((el) => el.insertAdjacentHTML("beforeend",
+      '<p><a href="legal.html" class="cookie-settings-link">Privacy &amp; Disclaimer</a> &nbsp;·&nbsp; <a href="#" class="cookie-settings-link" data-open-cookies>Cookie settings</a></p>'));
+    const open = () => { box.hidden = false; requestAnimationFrame(() => { box.classList.add("show"); document.body.classList.add("cookie-open"); }); };
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-open-cookies]")) { e.preventDefault(); open(); } });
+    if (!saved) setTimeout(open, 800);
+  })();
+
   renderCart();
   initPhotos();
 })();
