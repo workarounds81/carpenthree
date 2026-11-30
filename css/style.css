@@ -653,3 +653,4 @@ body.cookie-open .wa-float { opacity: 0; pointer-events: none; }
 .pay-logos img { display: block; width: 56px; height: 35px; border: 1px solid var(--line); border-radius: 5px; }
 .pay-logos.small { margin-top: 12px; gap: 6px; }
 .pay-logos.small img { width: 44px; height: 28px; }
+.bg-paper .pay-logos img { background: #fff; }
